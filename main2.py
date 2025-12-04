@@ -90,5 +90,18 @@ def main():
     print(f"Best score: {best_score}")
     print(f"Total processed points: {processed} / {total_size}")
 
+    best_match = [x[0] for x in best_match]  # Convert from JAX DeviceArray to Python float
+
+    ns_1, np_1, np_2, pn_1, pn_2, h_1, h_2, m = best_match
+
+    nr = ns_1 + 2 * np_1
+    ns_2 = nr - 2 * np_2
+
+    ratio = (ns_1 / np_1) * (ns_2 / np_2)
+    print(f"Resulting ratio: {ratio} (target: {target_ratio})")
+    print(f"Number of teeth stage 1: {ns_1}, pinion 1: {np_1}, planets 1: {pn_1}")
+    print(f"Number of teeth stage 2: {ns_2}, pinion 2: {np_2}, planets 2: {pn_2}")
+    print(f"Module: {m}, Height stage 1: {h_1}, Height stage 2: {h_2}")
+
 if __name__ == "__main__":
     main()
